@@ -1,7 +1,0 @@
-# Netlify 部署設定(在 Netlify 匯入 repo 時會自動讀取,不需手動填)
-[build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "20"

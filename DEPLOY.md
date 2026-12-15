@@ -1,39 +1,20 @@
 # 部署與分享說明
 
-目標:把這個材料管理頁面放上網路,取得一個**固定網址**分享給其他人;之後只要 `git push`,約 1 分鐘後對方重新整理就能看到最新版。
-
-## 已完成的準備
-
-- ✅ `.gitignore`(排除 `node_modules/`、`dist/`,線上會自行打包)
-- ✅ `netlify.toml`(Netlify 部署設定,匯入時自動套用,不用手動填)
-- ✅ Git repo 已建立並推上 GitHub 私人倉庫
-
-## 步驟一:建立 Netlify 帳號(約 1 分鐘)
-
-1. 開啟 https://app.netlify.com/signup
-2. 點 **「Sign up with GitHub」**,用你的 GitHub 帳號(Jipin701)授權登入
-   (免費方案即可,私人 repo 也能部署)
-
-## 步驟二:匯入 repo 並部署(約 2 分鐘)
-
-1. 登入後點 **「Add new site」→「Import an existing project」**
-2. 選 **「GitHub」**,授權 Netlify 存取(可只允許選定 repo)
-3. 在清單中選擇這個 repo(名稱內含 material-management)
-4. 部署設定**不用改**——`netlify.toml` 已自動帶入:
-   - Build command:`npm run build`
-   - Publish directory:`dist`
-5. 點 **「Deploy」**,等約 1 分鐘即完成
-
-## 步驟三:分享網址
-
-部署完成後,Netlify 會給一個固定網址,例如:
+## 分享網址(固定不變)
 
 ```
-https://隨機名稱.netlify.app
+https://jipin701.github.io/material-management/
 ```
 
-- 點 Site overview 的網址 → **Site settings → Site details → Change site name** 可改成好記的名字,例如 `material-mgmt-demo.netlify.app`
-- 把這個網址直接傳給對方即可,對方不需要任何帳號就能瀏覽
+把這個網址傳給對方即可,對方不需要任何帳號就能瀏覽。
+
+## 目前架構
+
+| 項目 | 內容 |
+|------|------|
+| 託管 | GitHub Pages(repo:`Jipin701/material-management`,公開) |
+| 自動部署 | GitHub Actions:`.github/workflows/deploy.yml` |
+| 觸發方式 | 每次 push 到 `main` 分支,自動建置 + 部署(約 1~2 分鐘) |
 
 ## 之後如何更新(日常流程)
 
@@ -43,24 +24,24 @@ git commit -m "更新說明"
 git push
 ```
 
-推上 GitHub 後 Netlify 會**自動重新部署**,約 1 分鐘後對方重新整理頁面就是新版
+推上 GitHub 後自動重新部署,完成後對方**重新整理頁面就是最新版**
 (前端檔名帶 hash,不會有快取舊版問題)。
 
-## 替代方案:Vercel / Cloudflare Pages
+部署進度可在 GitHub repo 的 **Actions** 頁籤查看:
+https://github.com/Jipin701/material-management/actions
 
-做法幾乎相同(都是「用 GitHub 登入 → 匯入 repo → 自動偵測 Vite → 部署」),擇一即可:
+## 部署設定細節(備查)
 
-| 平台 | 匯入網址 | 備註 |
-|------|---------|------|
-| Vercel | https://vercel.com/new | 零設定,自動偵測 Vite |
-| Cloudflare Pages | https://dash.cloudflare.com → Workers & Pages | Build command `npm run build`、輸出 `dist` |
-
-若改用其他平台,`netlify.toml` 留著不影響(其他平台會忽略它)。
+- Pages 啟用方式:Settings → Pages → Source = **GitHub Actions**
+- 因專案網址是子路徑(`/material-management/`),workflow 建置時帶
+  `npm run build -- --base=/material-management/`;本機開發(`npm run dev`)不受影響
+- 手動重新部署:repo **Actions** 頁 → 「Deploy to GitHub Pages」→ **Run workflow**
 
 ## 注意事項
 
 - 這個版本的資料是 **localStorage 模擬資料**,存在每個人自己的瀏覽器裡:
   對方開啟網址會看到與你相同的種子示範資料,適合 UI / 流程評審。
 - 日後接上真實後端時,網址不變,只需抽換 `src/api/` 層。
-- Repo 目前是**私人倉庫**:程式碼不公開,但部署出來的網址是公開可瀏覽的
-  (示範用沒問題;若日後需要登入控管,再加前端帳號或平台層的存取控制)。
+- repo 目前是**公開**的:程式碼可被任何人檢視(內容為示範用 UI + 虛擬資料,無任何機密)。
+- 若日後想改回私人 repo:GitHub Pages 免費版不支援私人 repo,
+  需升級 GitHub Pro,或改用 Netlify / Vercel(免費且支援私人 repo)。
