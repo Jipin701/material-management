@@ -2,6 +2,8 @@
 
 以 Vue 3 + Vite 開發的材料管理頁面（第一版），深色表格風格比照系統「機台管理」頁。
 
+> 程式碼託管於 GitHub 私人倉庫 `Jipin701/material-management`；如何部署上線與分享給他人，請見 [DEPLOY.md](./DEPLOY.md)。
+
 ## 啟動方式
 
 本機尚未安裝 Node.js，已下載免安裝版至 `~/.local/opt/node`。啟動方式：
